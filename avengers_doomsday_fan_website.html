@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080808" />
+  <title>AVENGERS: DOOMSDAY — Fan Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #111010;
+      --red: #e50919;
+      --red-hot: #ff2638;
+      --muted: #9b9696;
+      --white: #f5f2f2;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--white); font-family: Inter, sans-serif;
+      overflow-x: hidden; cursor: default;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:5; opacity:.11;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    .topline { height: 3px; background: linear-gradient(90deg, transparent, var(--red), #ff7882, transparent); }
+    header {
+      position: absolute; top: 3px; left: 0; width: 100%; z-index: 10;
+      display:flex; align-items:center; justify-content:space-between; padding: 28px 7vw;
+    }
+    .brand { font: 800 23px "Barlow Condensed", sans-serif; letter-spacing: 2px; }
+    .brand span { color: var(--red); }
+    nav { display:flex; gap:34px; align-items:center; }
+    nav a { color:#c5bfc0; font-size:11px; letter-spacing:2px; text-transform:uppercase; transition:.25s; }
+    nav a:hover { color:var(--red-hot); }
+    .nav-cta { border:1px solid rgba(229,9,25,.7); padding:12px 18px; color:white; }
+    .hero {
+      min-height: 100vh; position:relative; display:flex; align-items:center; overflow:hidden;
+      padding: 150px 7vw 90px;
+      background:
+        radial-gradient(ellipse at 75% 52%, rgba(116,0,10,.28), transparent 34%),
+        linear-gradient(90deg, #080808 0%, rgba(8,8,8,.92) 42%, rgba(8,8,8,.25) 100%),
+        linear-gradient(0deg, #080808 0%, transparent 35%),
+        #080808;
+    }
+    #cosmos { position:absolute; inset:0; width:100%; height:100%; opacity:.92; }
+    .hero-glow {
+      position:absolute; width:600px; height:600px; right:8%; top:12%;
+      border-radius:50%; background:radial-gradient(circle,rgba(229,9,25,.18),rgba(229,9,25,.035) 42%,transparent 70%);
+      filter:blur(18px); animation:pulse 5s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { transform:scale(1.15); opacity:.55; } }
+    .hero-content { position:relative; z-index:2; max-width:690px; }
+    .eyebrow { color:var(--red-hot); font-size:11px; letter-spacing:5px; font-weight:700; margin-bottom:22px; }
+    h1 {
+      font: 900 clamp(76px, 12vw, 164px)/.78 "Barlow Condensed", sans-serif;
+      letter-spacing:-4px; text-transform:uppercase; text-shadow:0 8px 55px rgba(0,0,0,.8);
+    }
+    h1 .line2 { display:block; color:transparent; -webkit-text-stroke:1.5px #f2eeee; margin-top:14px; }
+    h1 .line3 { display:block; color:var(--red); margin-top:14px; text-shadow:0 0 35px rgba(229,9,25,.28); }
+    .hero-copy { max-width:470px; margin:32px 0 30px; color:#b6b0b0; font-size:13px; line-height:1.9; }
+    .actions { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:16px 24px;
+      font-size:10px; letter-spacing:2px; font-weight:700; text-transform:uppercase;
+      transition:transform .25s, box-shadow .25s, background .25s;
+    }
+    .btn:hover { transform:translateY(-4px); }
+    .btn-primary { background:var(--red); box-shadow:0 10px 30px rgba(229,9,25,.22); }
+    .btn-primary:hover { background:#ff1c30; box-shadow:0 14px 38px rgba(229,9,25,.4); }
+    .btn-outline { border:1px solid rgba(255,255,255,.32); }
+    .hero-index { position:absolute; right:7vw; bottom:70px; z-index:2; color:#777; font:600 12px "Barlow Condensed"; letter-spacing:4px; writing-mode:vertical-rl; }
+    .hero-index b { color:var(--red); }
+    .scroll-cue { position:absolute; left:7vw; bottom:35px; color:#777; font-size:9px; letter-spacing:3px; z-index:2; }
+    .scroll-cue::before { content:""; display:inline-block; width:42px; height:1px; background:var(--red); vertical-align:middle; margin-right:12px; }
+    section { padding:115px 7vw; position:relative; }
+    .section-kicker { color:var(--red); font-size:10px; letter-spacing:4px; font-weight:700; margin-bottom:15px; }
+    .section-title { font:800 clamp(42px,6vw,76px)/.9 "Barlow Condensed"; text-transform:uppercase; letter-spacing:-1px; }
+    .section-title span { color:var(--red); }
+    .intro { display:grid; grid-template-columns:1.1fr .9fr; gap:8vw; align-items:end; }
+    .intro p { color:var(--muted); font-size:13px; line-height:2; max-width:490px; }
+    .divider { height:1px; background:linear-gradient(90deg,var(--red),rgba(255,255,255,.08),transparent); margin-top:55px; }
+    .threat { background:linear-gradient(180deg,#080808,#10090a 50%,#080808); }
+    .threat-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; margin-top:65px; }
+    .threat-art {
+      min-height:480px; position:relative; overflow:hidden; display:grid; place-items:center;
+      background:radial-gradient(ellipse at center,rgba(229,9,25,.22),transparent 55%),#0b0909;
+      border:1px solid rgba(229,9,25,.22);
+    }
+    .threat-art::before,.threat-art::after { content:""; position:absolute; border:1px solid rgba(229,9,25,.28); border-radius:50%; width:340px;height:340px; animation:rotate 22s linear infinite; }
+    .threat-art::after { width:440px;height:440px; border-style:dashed; animation-direction:reverse; animation-duration:35s; }
+    @keyframes rotate { to { transform:rotate(360deg); } }
+    .mask-symbol { font:900 180px "Barlow Condensed"; color:rgba(229,9,25,.75); text-shadow:0 0 55px rgba(229,9,25,.3); z-index:1; }
+    .art-caption { position:absolute; bottom:22px; left:24px; font-size:9px; letter-spacing:3px; color:#827b7b; }
+    .threat-copy h3 { font:800 48px/.95 "Barlow Condensed"; text-transform:uppercase; margin-bottom:25px; }
+    .threat-copy h3 span { color:var(--red); }
+    .threat-copy p { color:var(--muted); font-size:13px; line-height:2; margin-bottom:25px; }
+    .data-line { display:flex; justify-content:space-between; border-top:1px solid var(--line); padding:15px 0; color:#aaa; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; }
+    .data-line strong { color:#f4eeee; font-weight:600; }
+    .roster { background:#0b0a0a; }
+    .roster-head { display:flex; justify-content:space-between; gap:30px; align-items:end; margin-bottom:50px; }
+    .roster-head p { max-width:300px; color:var(--muted); font-size:12px; line-height:1.8; }
+    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
+    .card {
+      min-height:330px; position:relative; overflow:hidden; padding:24px;
+      display:flex; flex-direction:column; justify-content:flex-end;
+      background:linear-gradient(145deg,#21191a,#100e0e 55%,#080808);
+      border:1px solid rgba(255,255,255,.08); transition:.4s;
+    }
+    .card:hover { transform:translateY(-9px); border-color:rgba(229,9,25,.6); box-shadow:0 20px 45px rgba(0,0,0,.35); }
+    .card::before { content:attr(data-number); position:absolute; top:-22px; right:10px; font:900 150px "Barlow Condensed"; color:rgba(255,255,255,.035); }
+    .card::after { content:""; position:absolute; width:180px;height:180px; border-radius:50%; top:45px; left:50%; transform:translateX(-50%); background:radial-gradient(circle,rgba(229,9,25,.2),transparent 68%); }
+    .card small { color:var(--red); font-size:9px; letter-spacing:3px; z-index:1; }
+    .card h3 { font:800 34px "Barlow Condensed"; text-transform:uppercase; margin-top:8px; z-index:1; }
+    .card p { color:#898282; font-size:10px; line-height:1.7; margin-top:7px; z-index:1; }
+    .timeline { overflow:hidden; }
+    .timeline::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:1px; background:linear-gradient(transparent,var(--red),transparent); opacity:.5; }
+    .timeline-wrap { max-width:900px; margin:65px auto 0; }
+    .event { width:50%; padding:0 55px 55px 0; position:relative; }
+    .event:nth-child(even) { margin-left:50%; padding:0 0 55px 55px; }
+    .event::after { content:""; position:absolute; width:9px;height:9px; border-radius:50%; background:var(--red); top:4px; right:-5px; box-shadow:0 0 20px var(--red); }
+    .event:nth-child(even)::after { right:auto; left:-4px; }
+    .event span { color:var(--red); font-size:10px; letter-spacing:3px; }
+    .event h3 { font:700 30px "Barlow Condensed"; text-transform:uppercase; margin:10px 0; }
+    .event p { color:var(--muted); font-size:12px; line-height:1.8; }
+    .finale { text-align:center; padding:140px 7vw; background:radial-gradient(ellipse at center,rgba(126,0,10,.22),transparent 55%),#090808; }
+    .finale h2 { font:900 clamp(60px,11vw,140px)/.8 "Barlow Condensed"; text-transform:uppercase; }
+    .finale h2 span { color:var(--red); display:block; }
+    .finale p { color:var(--muted); font-size:12px; margin:28px auto 32px; max-width:430px; line-height:1.8; }
+    footer { border-top:1px solid var(--line); padding:25px 7vw; display:flex; justify-content:space-between; gap:20px; color:#6e6868; font-size:9px; letter-spacing:1.5px; }
+    footer b { color:var(--red); }
+    .reveal { opacity:0; transform:translateY(35px); transition:opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .cursor-glow { position:fixed; width:250px;height:250px; border-radius:50%; pointer-events:none; z-index:1; background:radial-gradient(circle,rgba(229,9,25,.055),transparent 70%); transform:translate(-50%,-50%); }
+    @media(max-width:850px) {
+      header { padding:22px 6vw; } nav { gap:14px; } nav a:not(.nav-cta) { display:none; }
+      .hero { padding:140px 6vw 100px; } .hero-glow { right:-35%; }
+      section { padding:85px 6vw; } .intro,.threat-grid { grid-template-columns:1fr; gap:35px; }
+      .threat-art { min-height:350px; } .cards { grid-template-columns:repeat(2,1fr); }
+      .roster-head { display:block; } .roster-head p { margin-top:20px; }
+    }
+    @media(max-width:520px) {
+      h1 { letter-spacing:-2px; } .hero-copy { font-size:12px; }
+      .cards { grid-template-columns:1fr 1fr; gap:9px; }
+      .card { min-height:260px; padding:15px; } .card h3 { font-size:27px; }
+      .timeline::before { left:8px; } .event,.event:nth-child(even) { width:100%; margin:0; padding:0 0 42px 35px; }
+      .event::after,.event:nth-child(even)::after { left:4px; right:auto; }
+      footer { flex-direction:column; }
+      .mask-symbol { font-size:130px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <header>
+    <a class="brand" href="#home">MARVEL<span> / </span>FANVERSE</a>
+    <nav>
+      <a href="#story">The Story</a><a href="#threat">The Threat</a><a href="#roster">Roster</a>
+      <a class="nav-cta" href="#countdown">Enter the Event ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <canvas id="cosmos"></canvas>
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="eyebrow">A FAN-MADE CINEMATIC EXPERIENCE</div>
+        <h1><span>Avengers</span><span class="line2">Dooms</span><span class="line3">day.</span></h1>
+        <p class="hero-copy">When realities collide and every timeline reaches its breaking point, Earth's mightiest heroes face a threat beyond imagination. The end is only the beginning.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#story">Explore the universe <span>↗</span></a>
+          <a class="btn btn-outline" href="#threat">Discover the threat</a>
+        </div>
+      </div>
+      <div class="hero-index">MARVEL FAN PROJECT <b> / 001</b></div>
+      <div class="scroll-cue">SCROLL TO EXPLORE</div>
+    </section>
+
+    <section id="story">
+      <div class="intro reveal">
+        <div>
+          <div class="section-kicker">THE MULTIVERSE IS FALLING</div>
+          <h2 class="section-title">One final stand.<br><span>One impossible choice.</span></h2>
+        </div>
+        <p>Across fractured realities, the boundaries between worlds begin to collapse. Old alliances will be tested, unexpected heroes will rise, and the fate of existence will rest on a single united front.</p>
+      </div>
+      <div class="divider"></div>
+    </section>
+
+    <section class="threat" id="threat">
+      <div class="section-kicker reveal">THE COMING STORM</div>
+      <div class="section-title reveal">A NEW AGE OF <span>DOOM.</span></div>
+      <div class="threat-grid">
+        <div class="threat-art reveal">
+          <div class="mask-symbol">D</div>
+          <div class="art-caption">THREAT LEVEL // UNKNOWN</div>
+        </div>
+        <div class="threat-copy reveal">
+          <h3>THE WORLD<br>WILL <span>REMEMBER.</span></h3>
+          <p>A shadow moves between universes. Its arrival changes the rules of every battle. This fan concept imagines a cinematic world of fractured dimensions, red skies and a destiny no hero can face alone.</p>
+          <div class="data-line"><span>Threat classification</span><strong>Multiversal</strong></div>
+          <div class="data-line"><span>Reality status</span><strong>Unstable</strong></div>
+          <div class="data-line"><span>Hero response</span><strong>Assemble</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="roster" id="roster">
+      <div class="roster-head reveal">
+        <div><div class="section-kicker">THE LAST LINE OF DEFENCE</div><h2 class="section-title">THE <span>ROSTER.</span></h2></div>
+        <p>Icons. Legends. New forces. A universe-wide call to stand together when everything is at stake.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal" data-number="01"><small>THE LEADER</small><h3>Captain America</h3><p>Hope is a choice. Courage is a promise.</p></article>
+        <article class="card reveal" data-number="02"><small>THE GENIUS</small><h3>Iron Man</h3><p>One mind can change the odds.</p></article>
+        <article class="card reveal" data-number="03"><small>THE POWER</small><h3>Thor</h3><p>A storm stands between worlds.</p></article>
+        <article class="card reveal" data-number="04"><small>THE MYSTIC</small><h3>Doctor Strange</h3><p>Every reality has a price.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-kicker reveal">THE COLLISION COURSE</div>
+      <h2 class="section-title reveal">WHEN WORLDS <span>COLLIDE.</span></h2>
+      <div class="timeline-wrap">
+        <div class="event reveal"><span>CHAPTER 01</span><h3>The first fracture</h3><p>A strange disturbance appears across multiple realities. The warning signs can no longer be ignored.</p></div>
+        <div class="event reveal"><span>CHAPTER 02</span><h3>Worlds converge</h3><p>Heroes from different corners of existence discover that their fates are connected.</p></div>
+        <div class="event reveal"><span>CHAPTER 03</span><h3>The impossible alliance</h3><p>Old rivalries are set aside. The only way forward is to stand together.</p></div>
+        <div class="event reveal"><span>CHAPTER 04</span><h3>Doomsday</h3><p>The final battle begins. Nothing will ever be the same.</p></div>
+      </div>
+    </section>
+
+    <section class="finale" id="countdown">
+      <div class="section-kicker reveal">THE UNIVERSE NEEDS YOU</div>
+      <h2 class="reveal">Whatever it<br><span>Takes.</span></h2>
+      <p>This is an unofficial fan-made concept website. Not affiliated with or endorsed by Marvel Studios or Disney.</p>
+      <a href="#home" class="btn btn-primary reveal">Back to the beginning ↑</a>
+    </section>
+  </main>
+
+  <footer><span>© 2026 FAN-MADE DOOMSDAY EXPERIENCE</span><span>BUILT IN THE SHADOW OF <b>THE MULTIVERSE</b></span></footer>
+
+  <script>
+    // Animated particle field — no image assets required.
+    const canvas = document.getElementById('cosmos');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let w, h, dpr;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      particles = Array.from({length: Math.min(150, Math.floor(w * h / 8500))}, () => ({
+        x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.6+.25,
+        speed: Math.random()*.28+.08, alpha: Math.random()*.65+.12,
+        drift: (Math.random()-.5)*.25
+      }));
+    }
+    function animate() {
+      ctx.clearRect(0,0,w,h);
+      for (const p of particles) {
+        p.y -= p.speed; p.x += p.drift;
+        if (p.y < -5) { p.y = h+5; p.x = Math.random()*w; }
+        if (p.x < -5) p.x = w+5; if (p.x > w+5) p.x = -5;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle = `rgba(255, ${Math.floor(40+p.alpha*30)}, ${Math.floor(48+p.alpha*30)}, ${p.alpha})`;
+        ctx.shadowBlur = 12; ctx.shadowColor = '#e50919'; ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+    window.addEventListener('resize', resize);
+    resize(); animate();
+
+    // Reveal sections as they enter the viewport.
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Subtle red cursor glow on desktop.
+    const glow = document.getElementById('cursorGlow');
+    window.addEventListener('pointermove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+    if (matchMedia('(pointer: coarse)').matches) glow.style.display = 'none';
+  </script>
+</body>
+</html>
